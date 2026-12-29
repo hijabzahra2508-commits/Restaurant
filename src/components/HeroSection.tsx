@@ -20,7 +20,11 @@ const CIRCLE_INSETS = [
   },
 ];
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenMenu?: () => void;
+}
+
+export function HeroSection({ onOpenMenu }: HeroSectionProps) {
   return (
     <section
       id="home"
@@ -41,12 +45,22 @@ export function HeroSection() {
 
             {/* Primary CTA + Scroll Rail */}
             <div className="mt-8 flex items-center gap-6">
-              <a
-                href="#menu"
-                className="inline-flex items-center justify-center bg-[#FAF9F4] px-6 py-3 text-sm font-medium text-[#172900] hover:bg-[#EAF0E4] transition-colors whitespace-nowrap shrink-0"
-              >
-                Explore the Menu
-              </a>
+              {onOpenMenu ? (
+                <button
+                  type="button"
+                  onClick={onOpenMenu}
+                  className="inline-flex items-center justify-center bg-[#FAF9F4] px-6 py-3 text-sm font-medium text-[#172900] hover:bg-[#EAF0E4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Explore the Menu
+                </button>
+              ) : (
+                <a
+                  href="#menu"
+                  className="inline-flex items-center justify-center bg-[#FAF9F4] px-6 py-3 text-sm font-medium text-[#172900] hover:bg-[#EAF0E4] transition-colors whitespace-nowrap shrink-0"
+                >
+                  Explore the Menu
+                </a>
+              )}
               <a
                 href="#menu"
                 className="hidden sm:inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-[#FAF9F4]/70 hover:text-[#FAF9F4] transition-colors whitespace-nowrap shrink-0"

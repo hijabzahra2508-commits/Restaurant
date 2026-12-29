@@ -2,7 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { Check, Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
 import { NAV_ITEMS } from '../data/restaurantData';
 
-export function Footer() {
+import type { PageRoute } from './Navbar';
+
+interface FooterProps {
+  onNavigate?: (page: PageRoute, sectionId?: string) => void;
+  bgClassName?: string;
+}
+
+export function Footer({ onNavigate, bgClassName = 'bg-[#263600]' }: FooterProps) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -19,27 +26,52 @@ export function Footer() {
     setEmail('');
   };
 
+  const handleFooterNav = (label: string, href: string) => {
+    if (label === 'Contact') {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!onNavigate) return;
+    if (label === 'Menu') {
+      onNavigate('menu');
+    } else if (label === 'Home') {
+      onNavigate('home');
+    } else {
+      onNavigate('home', href.replace('#', ''));
+    }
+  };
+
   return (
-    <footer id="contact" className="bg-[#172900] text-[#FAF9F4]">
+    <footer id="contact" className={`${bgClassName} text-[#FFFFFF]`}>
       <div className="mx-auto max-w-6xl px-6 md:px-10 pt-20 pb-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           {/* Logo Column */}
           <div className="md:col-span-3">
-            <a
-              href="#home"
-              className="font-serif text-4xl font-medium tracking-tight text-[#FAF9F4]"
-            >
-              FoodZero
-            </a>
-            <p className="mt-4 text-sm leading-relaxed text-[#FAF9F4]/65 max-w-[220px]">
+            {onNavigate ? (
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                className="font-serif text-4xl font-medium tracking-tight text-[#FFFFFF] cursor-pointer"
+              >
+                FoodZero
+              </button>
+            ) : (
+              <a
+                href="#home"
+                className="font-serif text-4xl font-medium tracking-tight text-[#FFFFFF]"
+              >
+                FoodZero
+              </a>
+            )}
+            <p className="mt-4 text-sm leading-relaxed text-[#D8E0CA] max-w-[220px]">
               Seasonal kitchen and wholesome recipe journal rooted in fresh harvests.
             </p>
           </div>
 
           {/* Contact Column */}
           <div className="md:col-span-3">
-            <h3 className="font-serif text-xl font-medium text-[#FAF9F4]">Contact</h3>
-            <div className="mt-5 space-y-2 text-sm text-[#FAF9F4]/75">
+            <h3 className="font-serif text-xl font-medium text-[#FFFFFF]">Contact</h3>
+            <div className="mt-5 space-y-2 text-sm text-[#D8E0CA]">
               <p className="tabular-nums">+1 86 852 346 000</p>
               <p>info@foodzero.com</p>
               <p className="pt-2 leading-relaxed">
@@ -52,16 +84,26 @@ export function Footer() {
 
           {/* Navigation Links Column */}
           <div className="md:col-span-2">
-            <h3 className="font-serif text-xl font-medium text-[#FAF9F4]">Explore</h3>
-            <ul className="mt-5 space-y-2.5 text-sm text-[#FAF9F4]/75">
+            <h3 className="font-serif text-xl font-medium text-[#FFFFFF]">Explore</h3>
+            <ul className="mt-5 space-y-2.5 text-sm text-[#D8E0CA]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="hover:text-[#FAF9F4] transition-colors"
-                  >
-                    {item.label}
-                  </a>
+                  {onNavigate ? (
+                    <button
+                      type="button"
+                      onClick={() => handleFooterNav(item.label, item.href)}
+                      className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className="hover:text-[#FFFFFF] transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

@@ -132,3 +132,66 @@ export function BotanicalSketch({ className = '' }: { className?: string }) {
     </svg>
   );
 }
+
+export function BotanicalFruitSketch({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 260 220"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Delicate twig stem */}
+      <path
+        d="M18 194C58 158 106 112 162 66C190 44 218 28 248 16"
+        stroke="#24251D"
+        strokeWidth="0.95"
+        strokeLinecap="round"
+      />
+      <path
+        d="M138 86C116 74 96 58 84 36"
+        stroke="#24251D"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M114 110C138 118 162 132 184 152"
+        stroke="#24251D"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+      {/* Fine leaves */}
+      <path
+        d="M196 42C186 16 196 6 220 10C224 30 214 42 196 42Z"
+        stroke="#24251D"
+        strokeWidth="0.85"
+      />
+      <path
+        d="M170 58C146 42 142 22 158 12C176 24 180 42 170 58Z"
+        stroke="#24251D"
+        strokeWidth="0.85"
+      />
+      <path
+        d="M214 50C234 54 248 70 250 92C230 90 216 74 214 50Z"
+        stroke="#24251D"
+        strokeWidth="0.85"
+      />
+      <path
+        d="M66 146C40 144 22 128 16 104C40 108 58 124 66 146Z"
+        stroke="#24251D"
+        strokeWidth="0.85"
+      />
+      {/* Cluster of fine sketched botanical berries / blossoms */}
+      <circle cx="96" cy="148" r="24" stroke="#24251D" strokeWidth="0.9" />
+      <circle cx="96" cy="148" r="18" stroke="#24251D" strokeWidth="0.5" strokeDasharray="2 3" />
+      <path d="M90 128L96 135L102 128" stroke="#24251D" strokeWidth="0.8" />
+      <circle cx="136" cy="168" r="28" stroke="#24251D" strokeWidth="0.9" />
+      <path d="M128 144L136 151L144 144" stroke="#24251D" strokeWidth="0.8" />
+      <circle cx="176" cy="126" r="22" stroke="#24251D" strokeWidth="0.9" />
+      <path d="M170 107L176 113L182 107" stroke="#24251D" strokeWidth="0.8" />
+      <circle cx="72" cy="106" r="14" stroke="#24251D" strokeWidth="0.8" />
+      <circle cx="122" cy="96" r="12" stroke="#24251D" strokeWidth="0.8" />
+    </svg>
+  );
+}

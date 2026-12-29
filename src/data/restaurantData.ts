@@ -5,6 +5,10 @@ export const IMAGES = {
   featuredPearSalad: '/src/assets/images/featured_pear_salad_1798565591113.jpg',
   featuredAsparagusBowl: '/src/assets/images/featured_asparagus_bowl_1798565591133.jpg',
   recipeRoastedLamb: '/src/assets/images/recipe_roasted_lamb_1798565590923.jpg',
+  menuHeroInterior: '/src/assets/images/menu_hero_interior_1798566134025.jpg',
+  menuStarterSalad: '/src/assets/images/menu_starter_salad_1798566135536.jpg',
+  menuMainsSteak: '/src/assets/images/menu_mains_steak_1798566137274.jpg',
+  menuPastriesDrinks: '/src/assets/images/menu_pastries_drinks_1798566136599.jpg',
 } as const;
 
 export interface NavItem {
@@ -319,5 +323,125 @@ export const REVIEWS: ReviewItem[] = [
     role: 'Architect · San Francisco',
     initials: 'MC',
     rating: 5,
+  },
+];
+
+export interface MenuCourseItem {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+}
+
+export interface MenuCourseData {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  imageAlt: string;
+  imageSide: 'left' | 'right';
+  accentPosition: 'top-right' | 'behind-title' | 'none';
+  items: MenuCourseItem[];
+}
+
+export const MENU_PAGE_COURSES: MenuCourseData[] = [
+  {
+    id: 'starters',
+    title: 'Starters',
+    subtitle: 'Bright seasonal plates crafted to awaken the palate with garden freshness',
+    image: IMAGES.menuStarterSalad,
+    imageAlt:
+      'Heirloom tomato and fresh mozzarella starter salad garnished with basil leaves and golden olive oil',
+    imageSide: 'left',
+    accentPosition: 'top-right',
+    items: [
+      {
+        id: 'grilled-okra-tomatoes',
+        name: 'Grilled Okra and Tomatoes',
+        price: 20,
+        description:
+          'Charred heirloom okra and sweet vine tomatoes finished with flaky sea salt and herb oil.',
+      },
+      {
+        id: 'cucumber-salad-starter',
+        name: 'Cucumber Salad',
+        price: 12,
+        description:
+          'Crisp English cucumbers tossed with fresh dill, toasted sesame, and bright rice vinegar.',
+      },
+      {
+        id: 'basil-pancakes',
+        name: 'Basil Pancakes',
+        price: 12,
+        description:
+          'Warm savory herb pancakes folded with sweet garden basil and cultured lemon crema.',
+      },
+    ],
+  },
+  {
+    id: 'mains',
+    title: 'Mains',
+    subtitle: 'Slow-aged cuts and hearth-roasted plates finished simply with wild herbs',
+    image: IMAGES.menuMainsSteak,
+    imageAlt:
+      'Seared prime ribeye steak topped with herb rosemary butter and charred green asparagus spears',
+    imageSide: 'right',
+    accentPosition: 'none',
+    items: [
+      {
+        id: 'dry-aged-ribeye',
+        name: 'Dry-Aged Bone-In Ribeye',
+        price: 48,
+        description:
+          'Thirty-five-day dry-aged prime cut seared over oak embers with roasted garlic confit.',
+      },
+      {
+        id: 'steak-rosemary-butter',
+        name: 'Steak with Rosemary Butter',
+        price: 38,
+        description:
+          'Tender pasture-raised steak basted in charred rosemary butter and served with sea salt.',
+      },
+      {
+        id: 'steak-grilled-zucchini',
+        name: 'Steak with Grilled Zucchini',
+        price: 36,
+        description:
+          'Char-grilled striploin accompanied by smoky market zucchini ribbons and lemon thyme jus.',
+      },
+    ],
+  },
+  {
+    id: 'pastries-drinks',
+    title: 'Pastries & Drinks',
+    subtitle: 'Cellar pairings, small-batch flights, and golden laminated pastries to linger over',
+    image: IMAGES.menuPastriesDrinks,
+    imageAlt:
+      'Amber craft cocktails over clear ice with dehydrated citrus and rosemary alongside a flaky pastry',
+    imageSide: 'left',
+    accentPosition: 'behind-title',
+    items: [
+      {
+        id: 'wine-pairing',
+        name: 'Wine Pairing',
+        price: 158,
+        description:
+          'Five sommelier-selected estate pours curated to complement each course of your dinner.',
+      },
+      {
+        id: 'natural-wine-pairing',
+        name: 'Natural Wine Pairing',
+        price: 168,
+        description:
+          'Low-intervention organic and biodynamic vintages from independent coastal vineyards.',
+      },
+      {
+        id: 'whiskey-flight',
+        name: 'Whiskey Flight',
+        price: 90,
+        description:
+          'A guided tasting of three small-batch aged whiskies served with citrus peel and spring ice.',
+      },
+    ],
   },
 ];
