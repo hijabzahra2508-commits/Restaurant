@@ -1,0 +1,6 @@
+{
+  "name": "FoodZero — Seasonal Dining & Healthy Recipes",
+  "description": "A seasonal restaurant and healthy culinary journal featuring chef-crafted menus, table reservations, and wholesome energy-balanced recipes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
